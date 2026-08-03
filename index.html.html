@@ -1,0 +1,1042 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+  .aia-root {
+    --ink: #16233F;
+    --ink-soft: #2A3A5C;
+    --paper: #F1EADA;
+    --paper-dark: #E4D9C0;
+    --card: #FBF8F0;
+    --kraft: #C08A4E;
+    --kraft-dark: #96652F;
+    --stamp: #A23B3B;
+    --stamp-dark: #7C2929;
+    --success: #3F6B52;
+    --slate: #5B6470;
+    --line: rgba(22,35,63,0.14);
+    font-family: 'IBM Plex Sans', sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(1200px 500px at 15% -10%, rgba(192,138,78,0.18), transparent 60%),
+      var(--paper);
+    min-height: 100%;
+    padding: 32px 16px 56px;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+  }
+  .aia-root *, .aia-root *::before, .aia-root *::after { box-sizing: border-box; }
+
+  .aia-shell { max-width: 880px; margin: 0 auto; }
+
+  .aia-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--kraft-dark);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .aia-eyebrow::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: var(--stamp);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .aia-h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(26px, 4vw, 38px);
+    line-height: 1.08;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  .aia-sub {
+    color: var(--slate);
+    font-size: 15px;
+    margin: 0 0 22px;
+  }
+
+  /* privacy banner */
+  .aia-privacy {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: rgba(63,107,82,0.09);
+    border: 1px solid rgba(63,107,82,0.28);
+    color: var(--success);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    margin-bottom: 26px;
+  }
+  .aia-privacy b { color: #2c5240; }
+  .aia-privacy svg { flex: none; margin-top: 2px; }
+
+  /* breadcrumb tabs */
+  .aia-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .aia-tab {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    background: var(--paper-dark);
+    border: 1px solid var(--line);
+    border-bottom: none;
+    color: var(--ink-soft);
+    padding: 7px 12px 9px;
+    border-radius: 8px 8px 0 0;
+    position: relative;
+    top: 1px;
+    max-width: 280px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .aia-tab b { color: var(--ink); font-weight: 600; }
+
+  /* main card */
+  .aia-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 4px 14px 14px 14px;
+    box-shadow: 0 1px 2px rgba(22,35,63,0.04), 0 12px 30px -18px rgba(22,35,63,0.35);
+    padding: 30px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .aia-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px; height: 100%;
+    background: linear-gradient(180deg, var(--kraft), var(--kraft-dark));
+  }
+
+  .aia-qnum {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--kraft-dark);
+    font-weight: 600;
+    margin-bottom: 10px;
+    letter-spacing: 0.04em;
+  }
+  .aia-qtext {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(19px, 2.6vw, 23px);
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0 0 22px;
+    max-width: 46ch;
+  }
+
+  .aia-options { display: flex; flex-direction: column; gap: 10px; }
+  .aia-group-heading {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--kraft-dark);
+    font-weight: 600;
+    margin: 8px 0 -2px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+  }
+  .aia-group-heading:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+  .aia-opt {
+    text-align: left;
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    transition: border-color .15s ease, transform .1s ease, box-shadow .15s ease;
+    font-family: inherit;
+    color: var(--ink);
+  }
+  .aia-opt:hover {
+    border-color: var(--kraft);
+    box-shadow: 0 6px 16px -10px rgba(22,35,63,0.4);
+    transform: translateY(-1px);
+  }
+  .aia-opt:active { transform: translateY(0); }
+  .aia-opt-mark {
+    flex: none;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--slate);
+    margin-top: 1px;
+  }
+  .aia-opt:hover .aia-opt-mark { border-color: var(--kraft); color: var(--kraft-dark); background: rgba(192,138,78,0.12); }
+  .aia-opt-label { font-size: 15px; font-weight: 500; line-height: 1.4; }
+  .aia-opt-hint { display: block; font-size: 12px; color: var(--slate); font-weight: 400; margin-top: 3px; }
+
+  .aia-back {
+    background: none;
+    border: none;
+    color: var(--slate);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 6px 0;
+    margin-bottom: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .aia-back:hover { color: var(--ink); }
+
+  /* result */
+  .aia-stamp-wrap { display:flex; justify-content:center; margin: -6px 0 18px; }
+  .aia-stamp {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--stamp);
+    border: 2.5px solid var(--stamp);
+    border-radius: 50% / 40%;
+    padding: 10px 22px;
+    transform: rotate(-6deg);
+    text-transform: uppercase;
+    opacity: 0.9;
+    animation: aia-stamp-in .4s cubic-bezier(.2,1.4,.4,1) both;
+  }
+  @keyframes aia-stamp-in {
+    from { transform: rotate(-6deg) scale(1.8); opacity: 0; }
+    to { transform: rotate(-6deg) scale(1); opacity: .9; }
+  }
+
+  .aia-result-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 600;
+    text-align: center;
+    margin: 0 0 4px;
+  }
+  .aia-result-case {
+    text-align: center;
+    color: var(--slate);
+    font-size: 13.5px;
+    margin-bottom: 22px;
+  }
+
+  .aia-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 620px) { .aia-cols { grid-template-columns: 1fr; } }
+
+  .aia-col {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .aia-col-head {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 9px 14px;
+    color: #fff;
+  }
+  .aia-col--func .aia-col-head { background: var(--ink); }
+  .aia-col--user .aia-col-head { background: var(--kraft-dark); }
+  .aia-col-body { padding: 14px 16px 16px; font-size: 13.5px; line-height: 1.55; }
+  .aia-col-body ul { margin: 8px 0 0; padding-left: 18px; }
+  .aia-col-body li { margin-bottom: 5px; }
+
+  .aia-note {
+    font-size: 12px;
+    color: var(--stamp-dark);
+    background: rgba(162,59,59,0.07);
+    border: 1px solid rgba(162,59,59,0.22);
+    border-radius: 8px;
+    padding: 8px 11px;
+    margin-top: 10px;
+  }
+
+  .aia-checklist {
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+  }
+  .aia-checklist-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+  }
+  .aia-checklist-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--slate);
+    font-weight: 600;
+  }
+  .aia-checklist-progress {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    color: var(--success);
+    font-weight: 600;
+  }
+  .aia-check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    font-size: 13.5px;
+    border-top: 1px solid var(--line);
+  }
+  .aia-check-item:first-of-type { border-top: none; }
+  .aia-check-item input {
+    width: 17px; height: 17px;
+    accent-color: var(--success);
+    cursor: pointer;
+  }
+  .aia-check-item label { cursor: pointer; }
+  .aia-check-item.checked label { color: var(--slate); text-decoration: line-through; }
+
+  .aia-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .aia-btn {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .aia-btn--primary { background: var(--ink); color: #fff; }
+  .aia-btn--primary:hover { background: var(--ink-soft); }
+  .aia-btn--ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+  .aia-btn--ghost:hover { border-color: var(--kraft); color: var(--kraft-dark); }
+
+  .aia-toast {
+    position: fixed;
+    bottom: 22px; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: #fff;
+    font-size: 13px;
+    padding: 10px 18px;
+    border-radius: 30px;
+    opacity: 0;
+    transition: opacity .2s ease, transform .2s ease;
+    pointer-events: none;
+    z-index: 40;
+  }
+  .aia-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .aia-footer {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--slate);
+    margin-top: 22px;
+    line-height: 1.6;
+  }
+
+  .aia-textarea {
+    width: 100%;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    resize: vertical;
+    min-height: 100px;
+    margin-bottom: 14px;
+  }
+  .aia-textarea:focus { outline: none; border-color: var(--kraft); }
+  .aia-hint-line {
+    font-size: 12px;
+    color: var(--slate);
+    margin-bottom: 14px;
+  }
+
+  .aia-nomatch {
+    border: 1.5px dashed var(--stamp);
+    background: rgba(162,59,59,0.06);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .aia-nomatch b { color: var(--stamp-dark); }
+  .aia-nomatch-quote {
+    font-style: italic;
+    color: var(--slate);
+    border-left: 2px solid var(--line);
+    padding-left: 10px;
+    margin: 8px 0;
+  }
+
+  .aia-fade { animation: aia-fade .28s ease both; }
+  @keyframes aia-fade { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: translateY(0);} }
+</style>
+
+<div class="aia-root">
+  <div class="aia-shell">
+    <div class="aia-eyebrow">Prototipo · Módulo 4 — Diplomado IA en Salud</div>
+    <h1 class="aia-h1">Asistente de requisitos<br/>para copia de ficha clínica</h1>
+    <p class="aia-sub">Hospital San Juan de Dios · Archivo Clínico</p>
+
+    <div class="aia-privacy">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L4 5V11C4 16.5 7.4 21.3 12 22.5C16.6 21.3 20 16.5 20 11V5L12 2Z" stroke="currentColor" stroke-width="1.6"/><path d="M9 12L11 14L15.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><b>Este asistente no solicita nombre, RUT ni ficha clínica del paciente.</b> Solo se ingresan variables del caso. Interpreta un protocolo validado por la jefatura de Archivo — no decide libremente quién accede a una ficha.</div>
+    </div>
+
+    <div id="aia-tabs" class="aia-tabs"></div>
+    <div id="aia-stage"></div>
+
+    <div class="aia-footer">Prototipo académico — las respuestas deben validarse jurídicamente antes de aplicarse con datos reales.</div>
+  </div>
+</div>
+
+<div id="aia-toast" class="aia-toast">Copiado</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(function () {
+  const QUESTIONS = {
+    q1: {
+      label: '¿Para quién se solicita la copia?',
+      text: '¿Para quién se solicita la copia de la ficha clínica?',
+      options: [
+        { key: 'a', label: 'Para mí mismo, como paciente', hint: 'Debes ser mayor de 18 años', result: 'self' },
+        { key: 'b', label: 'Para un paciente vivo, en representación de él o ella', next: 'q2' },
+        { key: 'c', label: 'Para un paciente fallecido', next: 'q3' },
+        { key: 'd', label: 'La solicita un tribunal, organismo público o institución fiscalizadora', hint: 'Contraloría, Fonasa, Isapre, otro prestador, etc.', next: 'q4' }
+      ]
+    },
+    q2: {
+      label: '¿Cuál es tu relación con el paciente?',
+      text: '¿Cuál es tu relación con el paciente vivo?',
+      options: [
+        { key: 'a', label: 'Soy madre, padre o representante/tutor legal de un menor de edad', result: 'minor' },
+        { key: 'b', label: 'Cuento con un poder simple notarial otorgado por el paciente', result: 'poder' },
+        { key: 'c', label: 'Soy cónyuge o pareja del paciente y no cuento con poder notarial', result: 'conyugeVivo' },
+        { key: 'd', label: 'Soy curador designado por un tribunal — el paciente no puede manifestar su voluntad', result: 'curador' },
+        { key: 'e', label: 'El paciente está hospitalizado o postrado en otro establecimiento y no puede acudir', result: 'postrado' },
+        { key: 'f', label: 'Soy abogado/a y actúo en su defensa o representación judicial (ej. paciente privado de libertad)', result: 'abogadoDefensor' },
+        { key: 'g', label: 'Otro (describir el caso)', free: true }
+      ]
+    },
+    q3: {
+      label: '¿Cuál es tu relación con el fallecido?',
+      text: '¿Cuál es tu relación con el paciente fallecido?',
+      options: [
+        { key: 'a', label: 'Soy cónyuge, hijo/a, padre o madre del paciente', result: 'fallecidoDirecto' },
+        { key: 'b', label: 'Soy otro familiar o tercero', result: 'fallecidoOtro' },
+        { key: 'c', label: 'Otro (describir el caso)', free: true }
+      ]
+    },
+    q4: {
+      label: '¿Qué institución realiza la solicitud?',
+      text: '¿Qué institución u organismo realiza la solicitud?',
+      groups: [
+        {
+          heading: 'Órganos de control y fiscalización',
+          options: [
+            { label: 'Contraloría General de la República', result: 'contraloria' },
+            { label: 'Superintendencia de Salud', result: 'superSalud' },
+            { label: 'Fiscal de sumario administrativo', result: 'fiscalSumario' },
+            { label: 'Consejo para la Transparencia', result: 'consejoTransparencia' }
+          ]
+        },
+        {
+          heading: 'Instituciones y organismos de salud',
+          options: [
+            { label: 'FONASA', result: 'fonasa' },
+            { label: 'Isapre', result: 'isapre' },
+            { label: 'Otro hospital, clínica o centro de salud', result: 'otroPrestador' },
+            { label: 'Entidad acreditadora en salud', result: 'entidadAcreditadora' }
+          ]
+        },
+        {
+          heading: 'Poder Legislativo',
+          options: [
+            { label: 'Cámara de Diputados o Senado', result: 'camaraCongreso' }
+          ]
+        },
+        {
+          heading: 'Otro',
+          options: [
+            { label: 'Otro (describir el caso)', free: true }
+          ]
+        }
+      ]
+    }
+  };
+
+  const CASES = {
+    self: {
+      titulo: 'Paciente solicita su propia ficha',
+      funcionario: 'Solicitante es el propio paciente, mayor de edad. Requisito único: cédula de identidad u otro documento de identificación válido (ej. pasaporte) del paciente.',
+      usuario: 'Para retirar la copia de tu propia ficha clínica, solo necesitas presentar tu cédula de identidad vigente (o pasaporte si eres extranjero).',
+      checklist: ['Cédula de identidad u otro documento de identificación válido del paciente']
+    },
+    minor: {
+      titulo: 'Representante de paciente menor de edad',
+      funcionario: 'Solicitante es madre, padre o representante/tutor legal de un paciente menor de edad. Requisitos: certificado de nacimiento del paciente y cédula de identidad del solicitante.',
+      usuario: 'Como madre, padre o representante legal de un menor, debes presentar el certificado de nacimiento del niño o niña, además de tu cédula de identidad.',
+      checklist: ['Certificado de nacimiento del paciente', 'Cédula de identidad u otro documento de identificación válido del solicitante']
+    },
+    poder: {
+      titulo: 'Tercero con poder simple notarial',
+      funcionario: 'Tercero autorizado por el paciente vivo mediante poder simple notarial. Requisitos: poder simple notarial, cédula de identidad del paciente y cédula de identidad del solicitante.',
+      usuario: 'Necesitas un poder simple firmado ante notario por el paciente, junto con tu cédula de identidad y una fotocopia de la del paciente.',
+      checklist: ['Poder simple notarial', 'Cédula de identidad del paciente', 'Cédula de identidad del solicitante']
+    },
+    curador: {
+      titulo: 'Curador de paciente con interdicción',
+      funcionario: 'Representante legal (curador) de un paciente vivo declarado interdicto o incapacitado para manifestar su voluntad. Requisitos: resolución judicial de curaduría/interdicción, cédula de identidad del paciente y del solicitante.',
+      usuario: 'Como curador designado por un tribunal, debes presentar la resolución judicial que te acredita como tal, junto con tu cédula de identidad y la del paciente.',
+      checklist: ['Resolución judicial de curaduría / interdicción', 'Cédula de identidad del paciente', 'Cédula de identidad del solicitante'],
+      nota: 'No se acepta poder simple ni autorización familiar informal en reemplazo de la resolución judicial.'
+    },
+    postrado: {
+      titulo: 'Paciente postrado u hospitalizado en otro establecimiento',
+      funcionario: 'Paciente vivo, postrado u hospitalizado en otro establecimiento, que no puede acudir personalmente. Requisitos: certificado médico del médico tratante que acredite la enfermedad o incapacidad, cédula de identidad del paciente y del solicitante.',
+      usuario: 'Si el paciente no puede acudir por estar hospitalizado o postrado en otro recinto, presenta un certificado médico que lo acredite, junto con la cédula de identidad de ambos.',
+      checklist: ['Certificado médico que acredite enfermedad/incapacidad', 'Cédula de identidad del paciente', 'Cédula de identidad del solicitante']
+    },
+    fallecidoDirecto: {
+      titulo: 'Cónyuge, hijo/a, padre o madre de paciente fallecido',
+      funcionario: 'Solicitante es cónyuge, hijo/a o padre/madre de un paciente fallecido. Requisitos: certificado de defunción, documento de filiación (certificado de nacimiento para hijos/padres, o de matrimonio para cónyuges) y cédula de identidad del solicitante.',
+      usuario: 'Como cónyuge, hijo/a o padre/madre del paciente fallecido, presenta el certificado de defunción, un documento que acredite tu relación con él o ella (nacimiento o matrimonio) y tu cédula de identidad.',
+      checklist: ['Certificado de defunción', 'Documento de filiación (nacimiento o matrimonio)', 'Cédula de identidad del solicitante'],
+      nota: 'No se exige certificado de posesión efectiva en este caso, conforme a jurisprudencia (Corte de Apelaciones de Concepción, Rol 137-2011).'
+    },
+    fallecidoOtro: {
+      titulo: 'Otro familiar o tercero de paciente fallecido',
+      funcionario: 'Solicitante es un familiar o tercero distinto de cónyuge, hijos o padres del paciente fallecido. Requisitos: certificado de posesión efectiva y cédula de identidad del solicitante, para acreditar la calidad de heredero (art. 983 Código Civil).',
+      usuario: 'Si tu relación con el paciente fallecido es distinta a cónyuge, hijo/a o padre/madre, necesitas el certificado de posesión efectiva que te acredite como heredero, además de tu cédula de identidad.',
+      checklist: ['Certificado de posesión efectiva', 'Cédula de identidad del solicitante']
+    },
+    fallecidoHerederoMenor: {
+      titulo: 'Hijo/a menor de edad de paciente fallecido (representado por su representante legal)',
+      funcionario: 'El heredero directo (hijo/a) es menor de edad, por lo que la solicitud debe canalizarse a través de su representante legal (madre, padre sobreviviente o tutor). Se debe acreditar tanto la calidad de heredero del menor como la representación legal de quien retira. Requisitos: certificado de defunción del paciente, certificado de nacimiento del menor (acredita la filiación con el fallecido), documento que acredite la representación legal del menor y cédula de identidad del representante legal.',
+      usuario: 'Como el hijo o hija del paciente fallecido es menor de edad, la solicitud debe hacerla su representante legal (madre, padre sobreviviente o tutor), presentando el certificado de defunción, el certificado de nacimiento del menor y su propia cédula de identidad.',
+      checklist: ['Certificado de defunción del paciente', 'Certificado de nacimiento del menor (acredita filiación)', 'Documento que acredite la representación legal del menor', 'Cédula de identidad del representante legal'],
+      nota: 'No se exige certificado de posesión efectiva por tratarse de hijo/a directo (Corte de Apelaciones de Concepción, Rol 137-2011), pero sí debe acreditarse la representación legal del menor conforme a las reglas generales del derecho común (criterio del Consejo para la Transparencia, Rol C920-10).'
+    },
+    conyugeVivo: {
+      titulo: 'Cónyuge o pareja de paciente vivo (sin poder notarial)',
+      funcionario: 'El vínculo conyugal o de pareja no autoriza, por sí solo, el acceso a la ficha de un paciente vivo. Debe exigirse poder simple notarial otorgado por el propio paciente, igual que a cualquier tercero, salvo que exista otra causal legal habilitante (representación de menor, curaduría, etc.).',
+      usuario: 'Ser cónyuge o pareja no te habilita automáticamente para retirar la ficha mientras tu pareja esté viva: necesitas que ella o él te otorgue un poder simple ante notario, además de la cédula de identidad de ambos.',
+      checklist: ['Poder simple notarial otorgado por el paciente', 'Cédula de identidad del paciente', 'Cédula de identidad del solicitante'],
+      nota: 'El certificado de matrimonio no reemplaza el poder simple mientras el paciente esté vivo; solo aplica como documento de filiación en el caso de fallecimiento (art. 13 Ley 20.584).'
+    },
+    abogadoDefensor: {
+      titulo: 'Abogado/a en defensa o representación judicial del paciente',
+      funcionario: 'Corresponde exigir autorización previa del juez competente que faculte expresamente el acceso a la ficha, además de un documento que acredite la calidad de abogado defensor o representante en la causa y su cédula de identidad (art. 13 letra d, Ley 20.584).',
+      usuario: 'Para acceder a la ficha de tu representado necesitas una autorización del juez que lleva la causa, además de acreditar que eres su abogado/a defensor y presentar tu cédula de identidad.',
+      checklist: ['Autorización del juez competente', 'Documento que acredite representación o defensa en la causa', 'Cédula de identidad del abogado/a'],
+      nota: 'La sola calidad de abogado no habilita el acceso: la ley exige autorización judicial previa, vinculada directamente a la investigación o defensa a su cargo.'
+    },
+    contraloria: {
+      titulo: 'Contraloría General de la República',
+      institutional: true,
+      usuarioLabel: 'Texto sugerido para el oficio de respuesta',
+      funcionario: 'La Contraloría, en ejercicio de sus facultades de control y fiscalización, puede requerir la ficha mediante oficio. El hospital no puede negarse a entregar la información necesaria para el ejercicio de sus funciones.',
+      usuario: 'Se remite la información solicitada mediante su Oficio N° [completar], en el marco de la fiscalización que instruye, adoptando las medidas de reserva correspondientes sobre los datos sensibles contenidos en la ficha.',
+      checklist: ['Oficio o requerimiento formal de la Contraloría, indicando la auditoría o investigación en curso', 'Identificación del fiscalizador a cargo']
+    },
+    fonasa: {
+      titulo: 'FONASA (Fondo Nacional de Salud)',
+      institutional: true,
+      usuarioLabel: 'Texto sugerido para el oficio de respuesta',
+      funcionario: 'FONASA cuenta con facultades de fiscalización sobre la modalidad de libre elección y puede requerir información técnica o administrativa, incluida la contenida en fichas, para verificar el otorgamiento de beneficios de salud.',
+      usuario: 'Se remite la información clínica solicitada, correspondiente a la prestación identificada en su requerimiento, en el marco de sus facultades de fiscalización de beneficios de salud.',
+      checklist: ['Oficio o solicitud formal de FONASA, fundamentada en sus atribuciones fiscalizadoras', 'Identificación del beneficiario y la prestación a verificar']
+    },
+    isapre: {
+      titulo: 'Institución de Salud Previsional (Isapre)',
+      institutional: true,
+      usuarioLabel: 'Texto sugerido para el oficio de respuesta',
+      funcionario: 'La Isapre puede solicitar información sensible de sus afiliados cuando sea necesaria para determinar u otorgar un beneficio de salud (licencias, reembolsos, coberturas), siguiendo el procedimiento que exige la Superintendencia de Salud para requerimientos de datos sensibles.',
+      usuario: 'Se remite la información clínica solicitada, vinculada al trámite o beneficio de salud indicado en su requerimiento, conforme a la normativa vigente sobre protección de datos sensibles.',
+      checklist: ['Solicitud formal de la Isapre, fundamentada en el otorgamiento de un beneficio de salud específico', 'Identificación del afiliado y del beneficio o trámite a evaluar']
+    },
+    otroPrestador: {
+      titulo: 'Otro hospital, clínica o centro de salud',
+      institutional: true,
+      usuarioLabel: 'Texto sugerido para el oficio de respuesta',
+      funcionario: 'Un prestador distinto puede requerir datos esenciales de la ficha cuando el paciente se encuentre actualmente bajo su atención, para garantizar la continuidad del cuidado. No corresponde entregar la ficha completa si no existe ese vínculo asistencial vigente.',
+      usuario: 'Se remite la información clínica esencial solicitada, en el marco de la continuidad de cuidado del paciente, actualmente en atención en su establecimiento.',
+      checklist: ['Solicitud formal del prestador requirente, indicando que el paciente se encuentra en atención en dicho establecimiento', 'Identificación del profesional tratante que la requiere'],
+      nota: 'Si la solicitud no está vinculada a continuidad de cuidado, debe tratarse como solicitud de un tercero y exigir poder simple notarial o la vía correspondiente.'
+    },
+    superSalud: {
+      titulo: 'Superintendencia de Salud',
+      institutional: true,
+      usuarioLabel: 'Texto sugerido para el oficio de respuesta',
+      funcionario: 'La Superintendencia de Salud puede requerir la ficha en ejercicio de sus facultades fiscalizadoras y sancionatorias respecto de los prestadores de salud.',
+      usuario: 'Se remite la información solicitada mediante su Oficio N° [completar], en el marco de la fiscalización que instruye la Intendencia de Prestadores.',
+      checklist: ['Oficio o requerimiento formal de la Superintendencia de Salud', 'Identificación del proceso de fiscalización en curso']
+    },
+    fiscalSumario: {
+      titulo: 'Fiscal de sumario administrativo',
+      institutional: true,
+      usuarioLabel: 'Texto sugerido para el oficio de respuesta',
+      funcionario: 'El fiscal instructor de un sumario administrativo está habilitado para requerir la ficha cuando sea necesaria para la investigación que dirige; no corresponde negarse a la entrega.',
+      usuario: 'Se remite la información clínica solicitada, en el marco del sumario administrativo instruido bajo la resolución N° [completar].',
+      checklist: ['Resolución que designa al fiscal instructor del sumario', 'Oficio del fiscal señalando la investigación en curso']
+    },
+    camaraCongreso: {
+      titulo: 'Cámara de Diputados o Senado',
+      institutional: true,
+      usuarioLabel: 'Texto sugerido para el oficio de respuesta',
+      funcionario: 'Procede remitir la ficha cuando es requerida por la Cámara de Diputados o el Senado conforme al procedimiento establecido en la Ley Orgánica del Congreso Nacional para la entrega de documentos secretos o reservados, típicamente en el marco de una comisión investigadora.',
+      usuario: 'Se remite la información solicitada mediante su Oficio N° [completar], conforme al procedimiento establecido en la Ley N° 18.918 para la entrega de documentos reservados.',
+      checklist: ['Oficio de la Cámara de Diputados o del Senado', 'Referencia a la comisión o procedimiento que fundamenta el requerimiento']
+    },
+    consejoTransparencia: {
+      titulo: 'Consejo para la Transparencia',
+      institutional: true,
+      usuarioLabel: 'Texto sugerido para el oficio de respuesta',
+      funcionario: 'El Consejo para la Transparencia puede requerir antecedentes en el marco de un reclamo o procedimiento de acceso a la información sobre datos que obran en poder del hospital. Corresponde identificar el rol o expediente del reclamo.',
+      usuario: 'Se remite la información solicitada en el marco del expediente Rol [completar], tramitado ante ese Consejo.',
+      checklist: ['Requerimiento formal del Consejo para la Transparencia, indicando el rol o expediente del reclamo']
+    },
+    entidadAcreditadora: {
+      titulo: 'Entidad acreditadora en salud',
+      institutional: true,
+      usuarioLabel: 'Texto sugerido para el oficio de respuesta',
+      funcionario: 'Las entidades acreditadoras están facultadas para acceder a la ficha en el marco del proceso de acreditación de prestadores de salud, conforme al sistema de acreditación vigente.',
+      usuario: 'Se remite la información solicitada en el marco del proceso de acreditación en curso, referido al ámbito evaluado.',
+      checklist: ['Credencial o autorización vigente de la entidad acreditadora', 'Referencia al proceso de acreditación en curso']
+    }
+  };
+
+  // Motor de clasificación para casos "Otro" (texto libre) — reglas ordenadas por prioridad,
+  // basadas en la misma matriz de requisitos. Si ninguna regla coincide, se deriva a revisión manual.
+  function norm(s) {
+    return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  const CLASSIFIER_RULES = [
+    { result: 'fallecidoHerederoMenor', test: function (t) { return t.indexOf('fallecid') > -1 && t.indexOf('menor') > -1 && (t.indexOf('hijo') > -1 || t.indexOf('hered') > -1); } },
+    { result: 'fallecidoDirecto', test: function (t) { return t.indexOf('fallecid') > -1 && (t.indexOf('conyuge') > -1 || t.indexOf('esposo') > -1 || t.indexOf('esposa') > -1 || t.indexOf('hijo') > -1 || t.indexOf('padre') > -1 || t.indexOf('madre') > -1); } },
+    { result: 'curador', test: function (t) { return t.indexOf('curador') > -1 || t.indexOf('interdic') > -1; } },
+    { result: 'abogadoDefensor', test: function (t) { return t.indexOf('abogad') > -1 && (t.indexOf('pres') > -1 || t.indexOf('imputad') > -1 || t.indexOf('defensa') > -1 || t.indexOf('carcel') > -1 || t.indexOf('privad') > -1); } },
+    { result: 'conyugeVivo', test: function (t) { return (t.indexOf('esposo') > -1 || t.indexOf('esposa') > -1 || t.indexOf('conyuge') > -1 || t.indexOf('pareja') > -1) && t.indexOf('fallecid') === -1 && t.indexOf('poder') === -1; } },
+    { result: 'poder', test: function (t) { return t.indexOf('poder') > -1 && t.indexOf('notarial') > -1; } },
+    { result: 'fallecidoOtro', test: function (t) { return t.indexOf('fallecid') > -1; } },
+    { result: 'contraloria', test: function (t) { return t.indexOf('contraloria') > -1; } },
+    { result: 'fonasa', test: function (t) { return t.indexOf('fonasa') > -1; } },
+    { result: 'isapre', test: function (t) { return t.indexOf('isapre') > -1; } },
+    { result: 'superSalud', test: function (t) { return t.indexOf('superintendencia') > -1; } },
+    { result: 'fiscalSumario', test: function (t) { return t.indexOf('sumario') > -1; } },
+    { result: 'camaraCongreso', test: function (t) { return t.indexOf('camara de diputados') > -1 || t.indexOf('senado') > -1 || t.indexOf('congreso') > -1; } },
+    { result: 'consejoTransparencia', test: function (t) { return t.indexOf('transparencia') > -1; } },
+    { result: 'entidadAcreditadora', test: function (t) { return t.indexOf('acreditador') > -1 || t.indexOf('acreditacion') > -1; } },
+    { result: 'otroPrestador', test: function (t) { return t.indexOf('otro hospital') > -1 || t.indexOf('otro prestador') > -1 || t.indexOf('otra clinica') > -1 || t.indexOf('otro centro de salud') > -1 || t.indexOf('continuidad') > -1; } },
+    { result: 'postrado', test: function (t) { return t.indexOf('postrad') > -1 || t.indexOf('no puede acudir') > -1 || t.indexOf('hospitalizado en otro') > -1; } },
+    { result: 'minor', test: function (t) { return t.indexOf('menor') > -1; } }
+  ];
+
+  function classifyFreeText(rawText) {
+    const t = norm(rawText);
+    for (let i = 0; i < CLASSIFIER_RULES.length; i++) {
+      if (CLASSIFIER_RULES[i].test(t)) return CLASSIFIER_RULES[i].result;
+    }
+    return null;
+  }
+
+  let screens = ['q1'];   // stack of 'q1' | 'q2' | 'q3' | 'q4' | 'freetext' | 'result'
+  let path = [];          // breadcrumbs, length === screens.length - 1
+  let resultKey = null;
+  let checkState = {};
+  let freeTextDraft = '';
+  let noMatchText = '';
+
+  const tabsEl = document.getElementById('aia-tabs');
+  const stageEl = document.getElementById('aia-stage');
+  const toastEl = document.getElementById('aia-toast');
+
+  function esc(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function flatOptions(q) {
+    if (q.options) return q.options;
+    const out = [];
+    q.groups.forEach(function (g) { out.push.apply(out, g.options); });
+    return out;
+  }
+
+  function current() { return screens[screens.length - 1]; }
+
+  function renderTabs() {
+    tabsEl.innerHTML = path.map(function (p) {
+      return '<div class="aia-tab">' + esc(p.qLabel) + ' → <b>' + esc(p.optLabel) + '</b></div>';
+    }).join('');
+  }
+
+  function goToOption(qKey, opt) {
+    if (opt.free) {
+      path.push({ qLabel: QUESTIONS[qKey].label, optLabel: 'Otro (descripción libre)' });
+      freeTextDraft = '';
+      screens.push('freetext');
+      render();
+      return;
+    }
+    path.push({ qLabel: QUESTIONS[qKey].label, optLabel: opt.label });
+    if (opt.result) {
+      resultKey = opt.result;
+      checkState = {};
+      screens.push('result');
+    } else {
+      screens.push(opt.next);
+    }
+    render();
+  }
+
+  function updateDraft(val) { freeTextDraft = val; }
+
+  function analyzeFreeText() {
+    const val = (freeTextDraft || '').trim();
+    if (!val) return;
+    path.push({ qLabel: 'Descripción del caso', optLabel: val.length > 70 ? val.slice(0, 70) + '…' : val });
+    const key = classifyFreeText(val);
+    checkState = {};
+    if (key) {
+      resultKey = key;
+      noMatchText = '';
+    } else {
+      resultKey = 'NO_MATCH';
+      noMatchText = val;
+    }
+    screens.push('result');
+    render();
+  }
+
+  function goBack() {
+    if (screens.length <= 1) return;
+    screens.pop();
+    path.pop();
+    if (current() !== 'result') resultKey = null;
+    render();
+  }
+
+  function restart() {
+    screens = ['q1'];
+    path = [];
+    resultKey = null;
+    checkState = {};
+    freeTextDraft = '';
+    noMatchText = '';
+    render();
+  }
+
+  function toggleCheck(idx) {
+    checkState[idx] = !checkState[idx];
+    render();
+  }
+
+  function copyUserText() {
+    const c = CASES[resultKey];
+    navigator.clipboard && navigator.clipboard.writeText(c.usuario).then(function () {
+      showToast('Texto copiado');
+    });
+  }
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    setTimeout(function () { toastEl.classList.remove('show'); }, 1800);
+  }
+
+  function renderQuestion(qKey) {
+    const q = QUESTIONS[qKey];
+    const showBack = screens.length > 1;
+    let html = '';
+    if (showBack) {
+      html += '<button class="aia-back" onclick="AIA.back()">&larr; Volver</button>';
+    }
+    html += '<div class="aia-card aia-fade">';
+    html += '<div class="aia-qnum">PASO ' + (path.length + 1) + '</div>';
+    html += '<div class="aia-qtext">' + esc(q.text) + '</div>';
+    html += '<div class="aia-options">';
+
+    let idx = 0;
+    if (q.groups) {
+      q.groups.forEach(function (g) {
+        html += '<div class="aia-group-heading">' + esc(g.heading) + '</div>';
+        g.options.forEach(function (opt) {
+          html += renderOptionButton(qKey, opt, idx);
+          idx++;
+        });
+      });
+    } else {
+      q.options.forEach(function (opt) {
+        html += renderOptionButton(qKey, opt, idx);
+        idx++;
+      });
+    }
+    html += '</div></div>';
+    stageEl.innerHTML = html;
+  }
+
+  function renderOptionButton(qKey, opt, i) {
+    return '<button class="aia-opt" onclick="AIA.choose(\'' + qKey + '\',' + i + ')">' +
+      '<span class="aia-opt-mark">' + String.fromCharCode(65 + i) + '</span>' +
+      '<span><span class="aia-opt-label">' + esc(opt.label) + '</span>' +
+      (opt.hint ? '<span class="aia-opt-hint">' + esc(opt.hint) + '</span>' : '') +
+      '</span></button>';
+  }
+
+  function renderFreeText() {
+    let html = '<button class="aia-back" onclick="AIA.back()">&larr; Volver</button>';
+    html += '<div class="aia-card aia-fade">';
+    html += '<div class="aia-qnum">PASO ' + (path.length + 1) + '</div>';
+    html += '<div class="aia-qtext">Describe brevemente el caso</div>';
+    html += '<div class="aia-hint-line">No incluyas nombre, RUT ni antecedentes clínicos del paciente — solo la situación (quién solicita, su relación, si el paciente vive o falleció).</div>';
+    html += '<textarea id="aia-freetext" class="aia-textarea" rows="4" placeholder="Ej: hijo menor de edad de paciente fallecido solicita copia, no hay otros herederos" oninput="AIA.updateDraft(this.value)">' + esc(freeTextDraft) + '</textarea>';
+    html += '<div class="aia-actions"><button class="aia-btn aia-btn--primary" onclick="AIA.analyze()">Analizar caso</button></div>';
+    html += '</div>';
+    stageEl.innerHTML = html;
+    const ta = document.getElementById('aia-freetext');
+    if (ta) ta.focus();
+  }
+
+  function renderResult() {
+    if (resultKey === 'NO_MATCH') { renderNoMatch(); return; }
+    const c = CASES[resultKey];
+    const rightLabel = c.usuarioLabel || 'Para el usuario';
+    const checkedCount = c.checklist.filter(function (_, i) { return checkState[i]; }).length;
+    let html = '<button class="aia-back" onclick="AIA.back()">&larr; Volver</button>';
+    html += '<div class="aia-card aia-fade">';
+    html += '<div class="aia-stamp-wrap"><div class="aia-stamp">Requisitos determinados</div></div>';
+    html += '<div class="aia-result-title">' + esc(c.titulo) + '</div>';
+    html += '<div class="aia-result-case">' + (c.institutional ? 'Solicitud institucional — canal de oficio' : 'Según protocolo validado por la jefatura de Archivo') + '</div>';
+
+    html += '<div class="aia-cols">';
+    html += '<div class="aia-col aia-col--func"><div class="aia-col-head">Para el funcionario</div><div class="aia-col-body">' + esc(c.funcionario) +
+      (c.nota ? '<div class="aia-note">' + esc(c.nota) + '</div>' : '') + '</div></div>';
+    html += '<div class="aia-col aia-col--user"><div class="aia-col-head">' + esc(rightLabel) + '</div><div class="aia-col-body">' + esc(c.usuario) + '</div></div>';
+    html += '</div>';
+
+    html += '<div class="aia-checklist"><div class="aia-checklist-head"><span class="aia-checklist-title">' +
+      (c.institutional ? 'Antecedentes a verificar' : 'Checklist de documentos') + '</span>' +
+      '<span class="aia-checklist-progress">' + checkedCount + ' / ' + c.checklist.length + '</span></div>';
+    c.checklist.forEach(function (item, i) {
+      const isChecked = !!checkState[i];
+      html += '<div class="aia-check-item' + (isChecked ? ' checked' : '') + '">' +
+        '<input type="checkbox" id="chk' + i + '" ' + (isChecked ? 'checked' : '') + ' onclick="AIA.toggle(' + i + ')"/>' +
+        '<label for="chk' + i + '">' + esc(item) + '</label></div>';
+    });
+    html += '</div>';
+
+    html += '<div class="aia-actions">' +
+      '<button class="aia-btn aia-btn--primary" onclick="AIA.download()">Descargar respuesta (Word)</button>' +
+      '<button class="aia-btn aia-btn--ghost" onclick="AIA.copy()">Copiar resumen</button>' +
+      '<button class="aia-btn aia-btn--ghost" onclick="AIA.restart()">Nueva consulta</button>' +
+      '</div>';
+    html += '</div>';
+    stageEl.innerHTML = html;
+  }
+
+  function renderNoMatch() {
+    let html = '<button class="aia-back" onclick="AIA.back()">&larr; Volver</button>';
+    html += '<div class="aia-card aia-fade">';
+    html += '<div class="aia-result-title">Caso no identificado automáticamente</div>';
+    html += '<div class="aia-result-case">No hay una regla del protocolo que coincida con esta descripción</div>';
+    html += '<div class="aia-nomatch"><b>Descripción registrada:</b><div class="aia-nomatch-quote">' + esc(noMatchText) + '</div>' +
+      'Deriva esta consulta a la jefatura de Archivo antes de determinar los requisitos definitivos. Mientras se resuelve, reúne al menos lo siguiente:' +
+      '<ul style="margin:8px 0 0; padding-left:18px;">' +
+      '<li>Identificación del solicitante (cédula de identidad)</li>' +
+      '<li>Documento que acredite su relación con el paciente</li>' +
+      '<li>Confirmación de la jefatura de Archivo antes de entregar cualquier documento</li>' +
+      '</ul></div>';
+    html += '<div class="aia-actions">' +
+      '<button class="aia-btn aia-btn--ghost" onclick="AIA.copyNoMatch()">Copiar descripción</button>' +
+      '<button class="aia-btn aia-btn--ghost" onclick="AIA.restart()">Nueva consulta</button>' +
+      '</div>';
+    html += '</div>';
+    stageEl.innerHTML = html;
+  }
+
+  function render() {
+    renderTabs();
+    if (current() === 'result') {
+      renderResult();
+    } else if (current() === 'freetext') {
+      renderFreeText();
+    } else {
+      renderQuestion(current());
+    }
+  }
+
+  function slug(s) {
+    return norm(s).replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 60);
+  }
+
+  function wt(text) { return '<w:t xml:space="preserve">' + esc(text) + '</w:t>'; }
+
+  function wr(text, opts) {
+    opts = opts || {};
+    let rpr = '';
+    if (opts.bold || opts.size || opts.italic || opts.color) {
+      rpr = '<w:rPr>' +
+        (opts.bold ? '<w:b/>' : '') +
+        (opts.italic ? '<w:i/>' : '') +
+        (opts.color ? '<w:color w:val="' + opts.color + '"/>' : '') +
+        (opts.size ? '<w:sz w:val="' + opts.size + '"/><w:szCs w:val="' + opts.size + '"/>' : '') +
+        '</w:rPr>';
+    }
+    return '<w:r>' + rpr + wt(text) + '</w:r>';
+  }
+
+  function wp(text, opts) {
+    opts = opts || {};
+    const before = opts.before || 0;
+    const after = opts.after != null ? opts.after : 120;
+    return '<w:p><w:pPr><w:spacing w:before="' + before + '" w:after="' + after + '"/></w:pPr>' + wr(text, opts) + '</w:p>';
+  }
+
+  function wBullet(text) { return wp('\u2022 ' + text, { after: 40 }); }
+
+  function wTableRow(cells, widths, header) {
+    return '<w:tr>' + cells.map(function (text, i) {
+      return '<w:tc><w:tcPr><w:tcW w:w="' + widths[i] + '" w:type="dxa"/></w:tcPr><w:p>' + wr(text, { bold: !!header }) + '</w:p></w:tc>';
+    }).join('') + '</w:tr>';
+  }
+
+  function buildDocumentXml(c) {
+    const isInst = !!c.institutional;
+    const docs = c.checklist.slice();
+    if (!isInst) docs.push('Formulario o solicitud interna firmada según procedimiento institucional.');
+
+    const proceso = isInst
+      ? 'La respuesta se remite mediante oficio formal dirigido a la institución solicitante, dejando constancia del fundamento legal invocado y adoptando las medidas de reserva correspondientes sobre los datos sensibles.'
+      : 'La solicitud debe realizarse presencialmente en la Oficina de Archivo Clínico del Hospital San Juan de Dios. El plazo estimado de entrega es de hasta 14 días hábiles y el trámite no tiene costo. El retiro de la documentación es estrictamente presencial.';
+    const lugar = isInst
+      ? 'Respuesta dirigida directamente a la institución requirente, por el mismo canal oficial de su solicitud (oficio).'
+      : 'Oficina de Archivo del Hospital San Juan de Dios, Chacabuco 3239, Piso -1, Santiago.';
+    const objecionesBase = isInst
+      ? 'Si el oficio no especifica el fundamento legal o la investigación asociada, debe solicitarse su aclaración antes de tramitar la entrega.'
+      : 'Si falta algún documento, la solicitud no podrá gestionarse hasta completar los antecedentes requeridos. Si otra persona distinta del solicitante acreditado realizará el retiro físico, deberá presentar poder simple otorgado por este, acompañado de copia de su cédula de identidad.';
+    const objeciones = (c.nota ? c.nota + ' ' : '') + objecionesBase;
+    const reclamos = 'Según el artículo 37 de la Ley 20.584, el usuario puede presentar reclamos ante el Hospital San Juan de Dios y posteriormente ante la Superintendencia de Salud.';
+
+    let body = '';
+    body += wp('SOLICITUD DE COPIA DE FICHA CLÍNICA', { bold: true, size: 32, after: 200 });
+    body += wp('Tipo de usuario', { bold: true, size: 24, before: 120, after: 60 });
+    body += wp(c.titulo + '.', { after: 160 });
+    body += wp('Documentación requerida para el tipo de usuario', { bold: true, size: 24, before: 120, after: 60 });
+    docs.forEach(function (d) { body += wBullet(d); });
+    body += wp('Proceso y tiempo de entrega', { bold: true, size: 24, before: 160, after: 60 });
+    body += wp(proceso, { after: 160 });
+    body += wp('Lugar de retiro y dirección', { bold: true, size: 24, before: 120, after: 60 });
+    body += wp(lugar, { after: 160 });
+    body += wp('Manejo de objeciones y dudas comunes', { bold: true, size: 24, before: 120, after: 60 });
+    body += wp(objeciones, { after: 160 });
+    body += wp('Dónde presentar reclamos o sugerencias', { bold: true, size: 24, before: 120, after: 60 });
+    body += wp(reclamos, { after: 160 });
+    body += wp('Checklist documentación', { bold: true, size: 24, before: 120, after: 60 });
+
+    const widths = [7000, 1500];
+    let tableRows = wTableRow(['Documento requerido', 'Presentado'], widths, true);
+    docs.forEach(function (d) { tableRows += wTableRow([d, '\u2610'], widths, false); });
+    const table = '<w:tbl><w:tblPr><w:tblW w:w="8500" w:type="dxa"/><w:tblBorders>' +
+      ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(function (edge) {
+        return '<w:' + edge + ' w:val="single" w:sz="4" w:space="0" w:color="999999"/>';
+      }).join('') +
+      '</w:tblBorders></w:tblPr><w:tblGrid><w:gridCol w:w="7000"/><w:gridCol w:w="1500"/></w:tblGrid>' + tableRows + '</w:tbl>';
+    body += table;
+    body += wp('Documento institucional del Hospital San Juan de Dios. Uso administrativo sujeto a validación normativa y revisión humana.', { italic: true, size: 18, color: '666666', before: 240 });
+
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+      '<w:body>' + body +
+      '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1417" w:right="1417" w:bottom="1417" w:left="1417" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr>' +
+      '</w:body></w:document>';
+  }
+
+  const CONTENT_TYPES_XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="xml" ContentType="application/xml"/>' +
+    '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+    '</Types>';
+
+  const RELS_XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+    '</Relationships>';
+
+  function downloadWordDoc() {
+    const c = CASES[resultKey];
+    if (!c) return;
+    if (typeof JSZip === 'undefined') { showToast('No se pudo cargar el generador de Word'); return; }
+    const zip = new JSZip();
+    zip.file('[Content_Types].xml', CONTENT_TYPES_XML);
+    zip.folder('_rels').file('.rels', RELS_XML);
+    zip.folder('word').file('document.xml', buildDocumentXml(c));
+    zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }).then(function (blob) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Solicitud_Ficha_Clinica_' + slug(c.titulo) + '.docx';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      showToast('Documento Word descargado');
+    });
+  }
+
+  function copyNoMatchText() {
+    navigator.clipboard && navigator.clipboard.writeText(noMatchText).then(function () {
+      showToast('Descripción copiada');
+    });
+  }
+
+  window.AIA = {
+    choose: function (qKey, i) { goToOption(qKey, flatOptions(QUESTIONS[qKey])[i]); },
+    back: goBack,
+    restart: restart,
+    toggle: toggleCheck,
+    copy: copyUserText,
+    updateDraft: updateDraft,
+    analyze: analyzeFreeText,
+    download: downloadWordDoc,
+    copyNoMatch: copyNoMatchText
+  };
+
+  render();
+})();
+</script>
